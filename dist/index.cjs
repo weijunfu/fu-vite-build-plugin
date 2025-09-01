@@ -1,7 +1,12 @@
-import archiver from 'archiver';
-import fs from 'fs';
-import path from 'path';
-export default function zipPlugin(options = {}) {
+'use strict';
+
+Object.defineProperty(exports, '__esModule', { value: true });
+
+var archiver = require('archiver');
+var fs = require('fs');
+var path = require('path');
+
+function zipPlugin(options = {}) {
     const { filename = 'dist', format = 'zip', sourceDir = 'dist', outputDir = '.', cleanSource = false, onArchiveStart, onArchiveEnd, } = options;
     const ensureOutputDir = () => {
         if (!fs.existsSync(outputDir)) {
@@ -69,4 +74,6 @@ export default function zipPlugin(options = {}) {
         },
     };
 }
-//# sourceMappingURL=index.js.map
+
+exports.default = zipPlugin;
+//# sourceMappingURL=index.cjs.map
